@@ -127,12 +127,9 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = int(
 FILE_UPLOAD_MAX_MEMORY_SIZE = int(
     os.getenv('FILE_UPLOAD_MAX_MEMORY_SIZE_MB', '10')) * 1024 * 1024
 
-csrf_origins = [
-    origin.strip() for origin in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',')
-    if origin.strip()
+CSRF_TRUSTED_ORIGINS = [
+    "https://web-production-ae74e.up.railway.app",
 ]
-if csrf_origins:
-    CSRF_TRUSTED_ORIGINS = csrf_origins
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
