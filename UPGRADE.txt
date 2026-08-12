@@ -1,0 +1,13 @@
+CROPCARE AI  — Disease Prediction Platform
+================================================
+
+This version keeps the model, files/folder upload and diagnosis workflow.
+- Public farmer self-registration is disabled.
+- A logged-in Django superuser is required to create every farmer account.
+- Creating a farmer no longer logs the administrator out or switches the session.
+- Administrator and farmer accounts use the same secure login page.
+- The administrator receives a dedicated dashboard and farmer-registration page.
+
+
+If no administrator exists, repair_environment.bat will ask you to create one.
+The website cannot start through run_windows.bat until an active superuser exists.
