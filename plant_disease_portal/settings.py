@@ -3,11 +3,12 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'development-only-change-me-plant-disease-portal')
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY',
+                       'development-only-change-me-plant-disease-portal')
 DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in {'1', 'true', 'yes', 'on'}
 ALLOWED_HOSTS = [
     host.strip() for host in os.getenv(
-        'DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost'
+        'DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost', "web-production-ae74e.up.railway.app",
     ).split(',') if host.strip()
 ]
 
@@ -104,8 +105,10 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'home'
 
-MODEL_PATH = Path(os.getenv('PLANT_MODEL_PATH', BASE_DIR / 'ml_models' / 'plant_disease_model.keras'))
-CLASS_NAMES_PATH = Path(os.getenv('PLANT_CLASS_NAMES_PATH', BASE_DIR / 'ml_models' / 'class_names.json'))
+MODEL_PATH = Path(os.getenv('PLANT_MODEL_PATH', BASE_DIR /
+                  'ml_models' / 'plant_disease_model.keras'))
+CLASS_NAMES_PATH = Path(os.getenv(
+    'PLANT_CLASS_NAMES_PATH', BASE_DIR / 'ml_models' / 'class_names.json'))
 LOW_CONFIDENCE_THRESHOLD = float(os.getenv('LOW_CONFIDENCE_THRESHOLD', '60'))
 
 # Upload limits are environment-configurable. Folder upload sends every file as
@@ -113,13 +116,18 @@ LOW_CONFIDENCE_THRESHOLD = float(os.getenv('LOW_CONFIDENCE_THRESHOLD', '60'))
 # MAX_UPLOAD_FILES.
 MAX_UPLOAD_FILES = int(os.getenv('MAX_UPLOAD_FILES', '500'))
 MAX_UPLOAD_SIZE_MB = int(os.getenv('MAX_UPLOAD_SIZE_MB', '100'))
-MAX_EXTRACTED_IMAGES_PER_FILE = int(os.getenv('MAX_EXTRACTED_IMAGES_PER_FILE', '200'))
-MAX_TOTAL_EXTRACTED_IMAGES = int(os.getenv('MAX_TOTAL_EXTRACTED_IMAGES', '500'))
+MAX_EXTRACTED_IMAGES_PER_FILE = int(
+    os.getenv('MAX_EXTRACTED_IMAGES_PER_FILE', '200'))
+MAX_TOTAL_EXTRACTED_IMAGES = int(
+    os.getenv('MAX_TOTAL_EXTRACTED_IMAGES', '500'))
 MAX_ZIP_MEMBERS = int(os.getenv('MAX_ZIP_MEMBERS', '500'))
 MAX_ZIP_UNCOMPRESSED_MB = int(os.getenv('MAX_ZIP_UNCOMPRESSED_MB', '500'))
-DATA_UPLOAD_MAX_NUMBER_FILES = int(os.getenv('DATA_UPLOAD_MAX_NUMBER_FILES', '1000'))
-DATA_UPLOAD_MAX_MEMORY_SIZE = int(os.getenv('DATA_UPLOAD_MAX_MEMORY_SIZE_MB', '120')) * 1024 * 1024
-FILE_UPLOAD_MAX_MEMORY_SIZE = int(os.getenv('FILE_UPLOAD_MAX_MEMORY_SIZE_MB', '10')) * 1024 * 1024
+DATA_UPLOAD_MAX_NUMBER_FILES = int(
+    os.getenv('DATA_UPLOAD_MAX_NUMBER_FILES', '1000'))
+DATA_UPLOAD_MAX_MEMORY_SIZE = int(
+    os.getenv('DATA_UPLOAD_MAX_MEMORY_SIZE_MB', '120')) * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = int(
+    os.getenv('FILE_UPLOAD_MAX_MEMORY_SIZE_MB', '10')) * 1024 * 1024
 
 csrf_origins = [
     origin.strip() for origin in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',')
