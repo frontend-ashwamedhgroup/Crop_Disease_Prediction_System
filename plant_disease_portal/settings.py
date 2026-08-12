@@ -7,9 +7,7 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY',
                        'development-only-change-me-plant-disease-portal')
 DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in {'1', 'true', 'yes', 'on'}
 ALLOWED_HOSTS = [
-    host.strip() for host in os.getenv(
-        'DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost', "web-production-ae74e.up.railway.app",
-    ).split(',') if host.strip()
+    '127.0.0.1,localhost', "web-production-ae74e.up.railway.app",
 ]
 
 INSTALLED_APPS = [
