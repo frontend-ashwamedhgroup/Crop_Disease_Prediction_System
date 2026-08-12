@@ -8,7 +8,7 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY',
 DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in {'1', 'true', 'yes', 'on'}
 ALLOWED_HOSTS = [
     host.strip() for host in os.getenv(
-        'DJANGO_ALLOWED_HOSTS', '127.0.0.1', 'localhost'
+        'DJANGO_ALLOWED_HOSTS', '127.0.0.1', 'localhost', 'https://web-production-ae74e.up.railway.app',
     ).split(',') if host.strip()
 ]
 CSRF_TRUSTED_ORIGINS = [
