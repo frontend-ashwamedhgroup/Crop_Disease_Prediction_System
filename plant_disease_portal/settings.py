@@ -7,7 +7,12 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY',
                        'development-only-change-me-plant-disease-portal')
 DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in {'1', 'true', 'yes', 'on'}
 ALLOWED_HOSTS = [
-    '127.0.0.1', 'localhost', "web-production-ae74e.up.railway.app",
+    host.strip() for host in os.getenv(
+        'DJANGO_ALLOWED_HOSTS', '127.0.0.1', 'localhost'
+    ).split(',') if host.strip()
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://web-production-ae74e.up.railway.app",
 ]
 
 INSTALLED_APPS = [
@@ -127,9 +132,12 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = int(
 FILE_UPLOAD_MAX_MEMORY_SIZE = int(
     os.getenv('FILE_UPLOAD_MAX_MEMORY_SIZE_MB', '10')) * 1024 * 1024
 
-CSRF_TRUSTED_ORIGINS = [
-    "https://web-production-ae74e.up.railway.app",
+csrf_origins = [
+    origin.strip() for origin in os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
 ]
+if csrf_origins:
+    CSRF_TRUSTED_ORIGINS = csrf_origins
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
